@@ -4,6 +4,8 @@ public:
         // better approach 
         // using hashing 
         int n=nums.size()+1;
+        // n is the actual size of array including the missing element
+        // hash array ka size 1 zyada hona chaiye then the actual size of array 
     
       vector<int>hash(n+1,0);
         // one more than the size of the array
