@@ -1,20 +1,25 @@
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
-        int n = nums.size();
-    //    brute force approach
-        for (int i = 0; i <= n; i++) {
-             int flag = 0;
-            for (int j = 0; j < n; j++) {
-                if (nums[j] == i) {
-                    flag = 1;
-                    break;
-                }
-            }
-            if (flag == 0) {
+        // better approach 
+        // using hashing 
+        int n=nums.size()+1;
+    
+      vector<int>hash(n+1,0);
+        // one more than the size of the array
+        for(int i=0;i<nums.size();i++)
+        {
+            hash[nums[i]]=1;
+            // if the no. is present than make it to 1 
+        }
+        for(int i=0;i<n;i++)
+        {
+            // if the hash array still store 0 corresponding to a particular number that means they are not present 
+            if(hash[i]==0)
+            {
                 return i;
             }
         }
-        return -1;
+          return -1;
     }
 };
