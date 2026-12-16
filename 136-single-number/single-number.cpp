@@ -1,20 +1,26 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        
-        //better approch using hash map
         int n=nums.size();
-        unordered_map<int,int>mp;
+       
         for(int i=0;i<n;i++)
         {
-            mp[nums[i]]++;
+             int count=0;
+            int num=nums[i];
+            for(int j=0;j<n;j++)
+            {
+                if(nums[j]==num)
+                {
+                    count++;
+                }
+                
+            }
+            if(count==1)
+                {
+                    return num;
+                }    
         }
-       //find the number that appears only once 
-       for(auto x:mp) 
-       {
-        if(x.second ==1)
-        return x.first;
-       }
         return -1;
+        
     }
 };
